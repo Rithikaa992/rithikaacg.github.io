@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cybersecurity portfolio of Rithikaa C G — Vulnerability Management specialist securing 64K+ enterprise assets. Case studies on PCI DSS, subnet analysis, SLA improvement and Qualys VMDR ops.">
+<title>Rithikaa C G — Vulnerability Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F8F9FB;--bg2:#FFFFFF;--bg3:#EEF1F6;
+  --navy:#1A2744;--blue:#2563EB;--blue2:#1D4ED8;
+  --blue-light:#EFF6FF;--blue-mid:#BFDBFE;
+  --slate:#475569;--slate2:#64748B;--slate3:#94A3B8;
+  --border:#E2E8F0;--border2:#CBD5E1;
+  --text:#0F172A;--text2:#334155;--text3:#64748B;
+  --teal:#0891B2;--teal-light:#ECFEFF;
+  --coral:#DC6B3A;--coral-light:#FFF7ED;
+  --green:#16A34A;--green-light:#F0FDF4;
+  --shadow:0 1px 3px rgba(0,0,0,0.06),0 1px 2px rgba(0,0,0,0.04);
+  --shadow2:0 4px 12px rgba(0,0,0,0.08);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;line-height:1.6;overflow-x:hidden}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:var(--navy);text-decoration:none}
+.nav-logo span{color:var(--blue)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:0.06em;color:var(--slate2);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta{font-size:12px;font-weight:600;color:#fff;background:var(--blue);padding:8px 18px;border-radius:6px;text-decoration:none;transition:background 0.2s}
+.nav-cta:hover{background:var(--blue2)}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 48px 80px;background:linear-gradient(135deg,#1A2744 0%,#2563EB 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:rgba(255,255,255,0.04);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-140px;left:-80px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,0.03);pointer-events:none}
+.hero-inner{max-width:680px;position:relative;z-index:1}
+.avail-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#BFDBFE;font-size:12px;font-weight:500;padding:6px 14px;border-radius:100px;margin-bottom:28px}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,0.25);animation:pulse 2s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(74,222,128,0.25)}50%{box-shadow:0 0 0 6px rgba(74,222,128,0.08)}}
+.hero-role{font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-bottom:16px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(40px,6vw,64px);font-weight:700;color:#fff;line-height:1.05;letter-spacing:-0.02em;margin-bottom:20px}
+.hero h1 em{font-style:italic;color:#BFDBFE}
+.hero-desc{font-size:15px;color:rgba(255,255,255,0.75);line-height:1.75;max-width:520px;margin-bottom:36px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-white{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--navy);font-size:13px;font-weight:600;padding:11px 22px;border-radius:6px;text-decoration:none;transition:background 0.2s,transform 0.15s}
+.btn-white:hover{background:#EFF6FF;transform:translateY(-1px)}
+.btn-outline{display:inline-flex;align-items:center;gap:6px;background:transparent;color:rgba(255,255,255,0.85);font-size:13px;font-weight:500;padding:11px 22px;border-radius:6px;border:1px solid rgba(255,255,255,0.3);text-decoration:none;transition:border-color 0.2s,color 0.2s}
+.btn-outline:hover{border-color:rgba(255,255,255,0.7);color:#fff}
+
+.stats{background:#fff;border-bottom:1px solid var(--border)}
+.stats-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:28px 24px;border-right:1px solid var(--border);text-align:center}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--blue);line-height:1;display:block;margin-bottom:6px}
+.stat-label{font-size:12px;color:var(--text3);line-height:1.4}
+
+section{padding:72px 48px;position:relative}
+.section-inner{max-width:1000px;margin:0 auto}
+.section-alt{background:#fff}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.eyebrow::before{content:'';display:block;width:20px;height:2px;background:var(--blue);border-radius:2px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,34px);font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:40px}
+.section-title em{font-style:italic;color:var(--blue)}
+
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tool-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px;box-shadow:var(--shadow);transition:border-color 0.2s,box-shadow 0.2s}
+.tool-card:hover{border-color:var(--blue-mid);box-shadow:var(--shadow2)}
+.tool-cat{font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.tool-names{font-size:13px;font-weight:500;color:var(--text);line-height:1.6}
+
+.cases{display:flex;flex-direction:column;gap:12px}
+.case{background:#fff;border:1px solid var(--border);border-radius:12px;padding:28px 32px;box-shadow:var(--shadow);display:grid;grid-template-columns:36px 1fr;gap:20px;transition:border-color 0.2s,box-shadow 0.2s}
+.case:hover{border-color:var(--blue-mid);box-shadow:var(--shadow2)}
+.case-num{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--blue-mid);line-height:1;padding-top:6px}
+.case-tag{display:inline-flex;align-items:center;font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:10px}
+.tag-blue{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.tag-teal{background:#ECFEFF;color:#0E7490;border:1px solid #A5F3FC}
+.tag-coral{background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA}
+.tag-green{background:#F0FDF4;color:#15803D;border:1px solid #BBF7D0}
+.case-title{font-size:17px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:10px}
+.case-desc{font-size:13px;color:var(--text3);line-height:1.75;margin-bottom:14px;max-width:580px}
+.case-steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.step{font-size:11px;color:var(--slate2);background:var(--bg3);border:1px solid var(--border);padding:3px 10px;border-radius:4px;font-weight:500}
+.case-result{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--blue)}
+.case-result::before{content:'→';font-size:14px}
+
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.cert-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:20px 22px;display:flex;align-items:flex-start;gap:14px;box-shadow:var(--shadow);transition:border-color 0.2s}
+.cert-card:hover{border-color:var(--blue-mid)}
+.cert-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.icon-blue{background:#EFF6FF;color:#2563EB}
+.icon-teal{background:#ECFEFF;color:#0891B2}
+.icon-slate{background:#F8FAFC;color:#475569}
+.cert-issuer{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.cert-name{font-size:13px;font-weight:600;color:var(--navy);line-height:1.4}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact-left{background:#fff;border:1px solid var(--border);border-radius:12px;padding:36px;box-shadow:var(--shadow)}
+.contact-right{background:linear-gradient(135deg,#1A2744 0%,#2563EB 100%);border-radius:12px;padding:36px;display:flex;flex-direction:column;justify-content:space-between}
+.contact-intro{font-size:14px;color:var(--text3);line-height:1.8;margin-bottom:24px}
+.contact-links{display:flex;flex-direction:column;gap:8px}
+.contact-link{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text);font-size:13px;transition:border-color 0.2s,background 0.2s,color 0.2s}
+.contact-link:hover{border-color:var(--blue);background:var(--blue-light);color:var(--blue)}
+.contact-lbl{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:2px}
+.contact-heading{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:24px}
+.cta-links{display:flex;flex-direction:column;gap:8px}
+.cta-link{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:8px;text-decoration:none;color:rgba(255,255,255,0.9);font-size:13px;font-weight:500;transition:background 0.2s}
+.cta-link:hover{background:rgba(255,255,255,0.18);color:#fff}
+
+footer{background:var(--navy);padding:24px 48px;display:flex;align-items:center;justify-content:space-between}
+.footer-text{font-size:11px;color:rgba(255,255,255,0.4)}
+.footer-badge{font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:0.1em;text-transform:uppercase}
+
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  .hero{padding:90px 20px 60px}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  section{padding:52px 20px}
+  .case{grid-template-columns:1fr}
+  .case-num{display:none}
+  .contact-grid{grid-template-columns:1fr}
+  footer{padding:20px;flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">RCG<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#tools">Stack</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:rithikaaguru2002@gmail.com" class="nav-cta">Hire me ↗</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="avail-badge">
+      <span class="avail-dot"></span>
+      Open to VM Analyst L2 &amp; Security Analyst roles
+    </div>
+    <p class="hero-role">Security Delivery Associate &middot; Accenture &middot; Chennai</p>
+    <h1>Rithikaa <em>C G</em></h1>
+    <p class="hero-desc">1.5+ years securing 64,000+ enterprise assets across on-prem, cloud, and hybrid environments. Specialised in Qualys VMDR, PCI DSS compliance, risk-based prioritisation, and remediation at scale.</p>
+    <div class="hero-btns">
+      <a href="mailto:rithikaaguru2002@gmail.com" class="btn-white">Get in touch ↗</a>
+      <a href="https://www.linkedin.com/in/rithikaa-gururajan/" target="_blank" class="btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><span class="stat-num">64K+</span><div class="stat-label">Enterprise assets managed</div></div>
+    <div class="stat"><span class="stat-num">50%</span><div class="stat-label">Faster vulnerability closure</div></div>
+    <div class="stat"><span class="stat-num">80%</span><div class="stat-label">SLA adherence sustained</div></div>
+    <div class="stat"><span class="stat-num">0</span><div class="stat-label">PCI ASV audit failures — 6 regions</div></div>
+  </div>
+</div>
+
+<section id="tools">
+  <div class="section-inner">
+    <div class="eyebrow">Technical stack</div>
+    <h2 class="section-title">Tools I work <em>with</em></h2>
+    <div class="tools-grid">
+      <div class="tool-card"><div class="tool-cat">Vulnerability Management</div><div class="tool-names">Qualys VMDR<br>Qualys WAS<br>Qualys Cloud Agent</div></div>
+      <div class="tool-card"><div class="tool-cat">Risk &amp; Prioritisation</div><div class="tool-names">Brinqa<br>CVSS-Based CVE Analysis<br>False Positive Analysis</div></div>
+      <div class="tool-card"><div class="tool-cat">Compliance</div><div class="tool-names">PCI DSS / ASV<br>Authenticated Scans<br>PCI Subnet Analysis</div></div>
+      <div class="tool-card"><div class="tool-cat">Security Testing</div><div class="tool-names">Metasploit Pro<br>Snaffpoint<br>Fortify / Snyk</div></div>
+      <div class="tool-card"><div class="tool-cat">ITSM &amp; Workflow</div><div class="tool-names">ServiceNow<br>CMDB Reconciliation<br>Asset Decommissioning</div></div>
+      <div class="tool-card"><div class="tool-cat">Platforms</div><div class="tool-names">Windows &middot; Linux &middot; iOS<br>Cisco (FW, Routers, Switches)<br>AWS / Azure</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cases" class="section-alt">
+  <div class="section-inner">
+    <div class="eyebrow">Case studies</div>
+    <h2 class="section-title">Real work, <em>real outcomes</em></h2>
+    <div class="cases">
+
+      <div class="case">
+        <div class="case-num">01</div>
+        <div>
+          <span class="case-tag tag-blue">Remediation &middot; SLA</span>
+          <div class="case-title">Cutting vulnerability closure time by 50%</div>
+          <div class="case-desc">Managing remediation across 64,000 assets creates bottlenecks — tickets age out, teams deprioritise, SLA slips. I restructured the rescan workflow and tightened ITSM evidence collection to compress closure cycles significantly.</div>
+          <div class="case-steps">
+            <span class="step">Identified stale ticket patterns</span>
+            <span class="step">Targeted rescans post-patch</span>
+            <span class="step">Structured evidence workflow in ServiceNow</span>
+            <span class="step">Weekly cadence with asset owners</span>
+          </div>
+          <div class="case-result">SLA adherence improved from ~50% to 80%</div>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-num">02</div>
+        <div>
+          <span class="case-tag tag-teal">PCI DSS &middot; Compliance</span>
+          <div class="case-title">Zero PCI ASV failures across 6 regions, every quarter</div>
+          <div class="case-desc">Quarterly PCI ASV attestation across 6 global regions with zero room for failure. Coordinated scan scheduling, evidence collection, and cross-regional reporting to achieve 100% compliance every cycle.</div>
+          <div class="case-steps">
+            <span class="step">Scheduled authenticated scans</span>
+            <span class="step">Region-specific report packaging</span>
+            <span class="step">ASV dispute resolution</span>
+            <span class="step">Audit trail management</span>
+          </div>
+          <div class="case-result">100% attestation success — zero audit findings</div>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-num">03</div>
+        <div>
+          <span class="case-tag tag-blue">PCI Subnet Analysis &middot; Coverage</span>
+          <div class="case-title">Ensuring 100% scan coverage across PCI subnets</div>
+          <div class="case-desc">PCI subnets often have coverage gaps — live assets exist on the network that the scanner never touches, or dead IPs occupy scan schedules and waste cycles. I built a reconciliation process comparing actual network asset counts against scanner-detected assets per subnet to close these gaps systematically.</div>
+          <div class="case-steps">
+            <span class="step">Pull actual asset count per subnet</span>
+            <span class="step">Compare against scanner-detected IPs</span>
+            <span class="step">Identify unscanned live hosts</span>
+            <span class="step">Add missed IPs to scan schedules</span>
+            <span class="step">Remove dead/inactive IPs from schedules</span>
+          </div>
+          <div class="case-result">Full subnet coverage validated — no live host left unscanned</div>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-num">04</div>
+        <div>
+          <span class="case-tag tag-coral">Security Testing &middot; Credential Hygiene</span>
+          <div class="case-title">Monthly password spray ops across 25K&ndash;30K accounts</div>
+          <div class="case-desc">Running Metasploit-based password spray assessments monthly across a large enterprise account base. Identified compromised credentials, escalated findings, and coordinated forced resets before threat actors could exploit them.</div>
+          <div class="case-steps">
+            <span class="step">Scoped accounts per cycle</span>
+            <span class="step">Metasploit spray execution</span>
+            <span class="step">Finding triage &amp; severity classification</span>
+            <span class="step">Remediation handoff to IAM team</span>
+          </div>
+          <div class="case-result">Avg 13 compromised credentials detected and remediated per cycle</div>
+        </div>
+      </div>
+
+      <div class="case">
+        <div class="case-num">05</div>
+        <div>
+          <span class="case-tag tag-green">Data Security &middot; File Scanning</span>
+          <div class="case-title">Detecting sensitive data exposure across 50K files monthly</div>
+          <div class="case-desc">Using Snaffpoint to scan ~50,000 files monthly across enterprise file shares, identifying sensitive data exposures — credentials, PII, config files — and enforcing secure deletion before they become breach vectors.</div>
+          <div class="case-steps">
+            <span class="step">Monthly Snaffpoint scan execution</span>
+            <span class="step">Finding classification by sensitivity</span>
+            <span class="step">Owner notification workflow</span>
+            <span class="step">Secure deletion verification</span>
+          </div>
+          <div class="case-result">Avg 3 sensitive data exposures detected and eliminated per cycle</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="section-inner">
+    <div class="eyebrow">Credentials</div>
+    <h2 class="section-title">Certifications &amp; <em>education</em></h2>
+    <div class="cert-grid">
+      <div class="cert-card"><div class="cert-icon icon-blue">Q</div><div><div class="cert-issuer">Qualys</div><div class="cert-name">Qualys Certified Specialist — VMDR</div></div></div>
+      <div class="cert-card"><div class="cert-icon icon-blue">Q</div><div><div class="cert-issuer">Qualys</div><div class="cert-name">Qualys Certified Specialist — Cloud Agent</div></div></div>
+      <div class="cert-card"><div class="cert-icon icon-teal">Az</div><div><div class="cert-issuer">Microsoft</div><div class="cert-name">Azure Fundamentals — AZ-900</div></div></div>
+      <div class="cert-card"><div class="cert-icon icon-teal">PL</div><div><div class="cert-issuer">Microsoft</div><div class="cert-name">Power Platform Fundamentals — PL-900</div></div></div>
+      <div class="cert-card" style="grid-column:span 2"><div class="cert-icon icon-slate">BE</div><div><div class="cert-issuer">Anna University &middot; Panimalar Engineering College</div><div class="cert-name">B.E. — Computer Science &amp; Engineering &middot; CGPA 9.28/10 &middot; 2020–2024</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section-alt">
+  <div class="section-inner">
+    <div class="eyebrow">Contact</div>
+    <h2 class="section-title">Let's <em>connect</em></h2>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p class="contact-intro">Looking for VM Analyst L2 or Security Analyst roles in Chennai or Bangalore. Open to conversations about Qualys, PCI compliance, or vulnerability management at scale.</p>
+        <div class="contact-links">
+          <a href="mailto:rithikaaguru2002@gmail.com" class="contact-link"><div><div class="contact-lbl">Email</div><div>rithikaaguru2002@gmail.com</div></div><span>↗</span></a>
+          <a href="https://www.linkedin.com/in/rithikaa-gururajan/" target="_blank" class="contact-link"><div><div class="contact-lbl">LinkedIn</div><div>linkedin.com/in/rithikaa-gururajan</div></div><span>↗</span></a>
+          <a href="tel:+916379232608" class="contact-link"><div><div class="contact-lbl">Phone</div><div>+91 6379 232 608</div></div><span>↗</span></a>
+          <div class="contact-link" style="cursor:default"><div><div class="contact-lbl">Location</div><div>Chennai, Tamil Nadu &middot; Open to Bangalore</div></div></div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="contact-heading">Ready to hire a VM specialist?</div>
+        <div class="cta-links">
+          <a href="https://www.linkedin.com/in/rithikaa-gururajan/" target="_blank" class="cta-link"><span>LinkedIn Profile</span><span>↗</span></a>
+          <a href="mailto:rithikaaguru2002@gmail.com" class="cta-link"><span>Send an Email</span><span>↗</span></a>
+          <a href="tel:+916379232608" class="cta-link"><span>+91 6379 232 608</span><span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-text">&copy; 2025 Rithikaa C G &middot; rithikaacg.github.io</div>
+  <div class="footer-badge">Vulnerability Management &middot; PCI DSS &middot; Qualys</div>
+</footer>
+
+</body>
+</html>
